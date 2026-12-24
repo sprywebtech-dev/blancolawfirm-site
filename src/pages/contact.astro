@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import ContactList from '../components/ui/ContactList.astro';
+import Form from '../components/ui/Form.astro';
+import contactPhoto from '../assets/images/backgrounds/contact.webp';
+import { contactForm } from '../data/forms';
+
+const mapQuery = encodeURIComponent('The Blanco Law Firm, 535 N Brand Blvd #700, Glendale, CA 91203');
+---
+<BaseLayout
+  title="Contact - The Blanco Law Firm"
+  description="Contact The Blanco Law Firm in Glendale, California for a free consultation and case analysis. Call 661-810-2027 or send us a message."
+  crumb="Contact"
+>
+  <PageHeader title="Contact Us" subtitle="Get the Compensation You Deserve" />
+
+  <section>
+    <div class="container talk">
+      <div class="split talk__split">
+        <div class="split__middle">
+          <p class="eyebrow">Let's Talk</p>
+          <h2 class="title talk__title">We Love To Help</h2>
+        </div>
+        <div class="split__middle">
+          <p class="small-text text-columns">You can increase your chances of getting the maximum amount of injury compensation after an accident by contacting us immediately. The Blanco Law Firm will help you move forward. We offer a free consultation and case analysis. If your medical condition prohibits you from traveling, he’ll be there to visit you. His tireless advocacy is based on a contingency fee, which means that you don’t owe any legal fees unless you prevail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand image={contactPhoto}>
+    <div class="container">
+      <div class="split ask">
+        <div>
+          <h2 class="ask__title">Ask Us Anything.<br />Anytime.</h2>
+          <p class="ask__text">We are here for you, every step of the way. Let’s get started today.</p>
+          <ContactList goldIcons />
+        </div>
+        <div>
+          <div class="ask__form">
+            <Form id="contact-form" {...contactForm} submitLabel="Send" submitIcon="arrow" compact />
+          </div>
+        </div>
+      </div>
+    </div>
+  </PhotoBand>
+
+  <iframe class="map" title="Map showing The Blanco Law Firm" src={`https://maps.google.com/maps?q=${mapQuery}&t=m&z=14&output=embed&iwloc=near`} loading="lazy" allowfullscreen></iframe>
+</BaseLayout>
+
+<style>
+  .talk { padding-block: 40px; }
+  .talk__split { --a: 33.97%; --b: 66.03%; }
+  .talk__title { max-width: 270px; }
+  .ask { --a: 40.17%; --b: 59.83%; }
+  .ask__title { margin-bottom: 30px; color: var(--color-white); }
+  .ask__text { max-width: 277px; margin-bottom: 30px; font-weight: 500; }
+  .ask__form { padding: 50px; border-left: 4px solid var(--color-gold); background: var(--color-white); color: var(--color-text); }
+  .map { width: 100%; height: 400px; border: 0; }
+  @media (max-width: 1023px) {
+    .talk__split, .ask { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .ask__title { font-size: 2.2rem; }
+    .ask__form { padding: 15px; }
+  }
+</style>

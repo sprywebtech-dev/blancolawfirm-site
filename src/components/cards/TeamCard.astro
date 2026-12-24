@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { TeamMember } from '../../data/team';
+interface Props { member: TeamMember; location?: string; link?: boolean; eager?: boolean }
+const { member, location = member.location, link = false, eager = false } = Astro.props;
+const external = member.href.startsWith('http');
+---
+<div class="team-card">
+  <Image src={member.image} alt={member.name} width={300} height={300} loading={eager ? 'eager' : 'lazy'} class="team-card__photo" />
+  <h3 class="team-card__name">{member.name}</h3>
+  <p>{member.role}{location && <><br />{location}</>}</p>
+  {link && (
+    <a class="team-card__link" href={member.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+      Learn More<span class="sr-only"> about {member.name}</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .team-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .team-card__photo { margin-bottom: 15px; }
+  .team-card__name { margin-bottom: 10px; padding-bottom: 5px; border-bottom: 3px solid var(--color-gold); font-size: 2rem; }
+  .team-card__link { margin-top: 10px; padding: 5px 10px; border: 1px solid transparent; border-radius: 3px; background: #e3e3e3; color: var(--color-text); font-size: 0.88rem; font-weight: 500; line-height: 1; text-decoration: none; transition: background-color var(--transition), color var(--transition); }
+  .team-card__link:hover { background: var(--color-gold); color: var(--color-navy); }
+</style>

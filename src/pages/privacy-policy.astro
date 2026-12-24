@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Privacy Policy - The Blanco Law Firm"
+  description="How The Blanco Law Firm, PC collects, uses and protects the information you share through this website."
+  crumb="Privacy Policy"
+>
+  <PageHeader title="Privacy Policy" subtitle="Last updated December 24, 2026" />
+  <section>
+    <div class="container policy">
+      <p>This policy explains what information {SITE.legalName} (“we”, “us”) collects through {SITE.domain}, how we use it and the choices you have.</p>
+
+      <h2>Information you give us</h2>
+      <p>When you send a form on this website, we receive the details you enter: your name, email address, phone number, subject and message, depending on the form. We also record the page you sent it from, the date and time, and your IP address, which helps us stop spam.</p>
+
+      <h2>Please do not send confidential details</h2>
+      <p>Sending a form, email or voicemail does not create an attorney-client relationship. Please do not include confidential or sensitive information, such as medical records or Social Security numbers, until we have agreed in writing to represent you.</p>
+
+      <h2>Information collected automatically</h2>
+      <p>Like most websites, our hosting provider processes technical information such as your IP address, browser type and the pages you visit in order to deliver the site and keep it secure. We may use Google Analytics to understand how visitors use the site, and Cloudflare’s Turnstile service to check that forms are sent by people rather than automated programs. The map on our Contact page is provided by Google, which may collect information when the map loads.</p>
+
+      <h2>How we use your information</h2>
+      <ul>
+        <li>To answer your questions and arrange a consultation</li>
+        <li>To evaluate whether we can help with your case</li>
+        <li>To run, protect and improve this website</li>
+        <li>To meet our legal and professional obligations</li>
+      </ul>
+
+      <h2>Who we share it with</h2>
+      <p>We do not sell your personal information. We share it only with service providers that help us run this website and deliver its messages (such as hosting, email delivery and analytics), with co-counsel when needed to evaluate or handle your matter, or when the law requires it.</p>
+
+      <h2>Keeping your information</h2>
+      <p>We keep form messages for as long as we need them to respond to you and to meet our legal and professional obligations. We use reasonable measures to protect them, but no method of sending or storing information online is completely secure.</p>
+
+      <h2>Your choices</h2>
+      <p>You may ask us what personal information we hold about you, or ask us to correct or delete it, subject to our legal and professional obligations. You can also block or delete cookies in your browser settings.</p>
+
+      <h2>Other websites</h2>
+      <p>Our site links to other websites, including those of law firms we work with. Their own privacy policies apply when you visit them.</p>
+
+      <h2>Children</h2>
+      <p>This website is intended for adults. We do not knowingly collect information from children under 13 through this website.</p>
+
+      <h2>Changes and contact</h2>
+      <p>We may update this policy and will change the date at the top when we do. Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, call <a href={SITE.phoneHref}>{SITE.phone}</a> or write to {SITE.legalName}, {SITE.street}, {SITE.city}, {SITE.region} {SITE.postalCode}.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy { max-width: 860px; padding-block: 80px; line-height: 1.6; }
+  .policy h2 { margin: 36px 0 12px; font-size: 1.8rem; }
+  .policy ul { padding-left: 22px; list-style: disc; }
+  @media (max-width: 767px) {
+    .policy { padding-block: 40px; }
+  }
+</style>

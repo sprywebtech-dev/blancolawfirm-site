@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/sections/Faq.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import Icon from '../components/ui/Icon.astro';
+import choosePhoto from '../assets/images/backgrounds/steps.webp';
+import practicePhoto from '../assets/images/content/practice-areas.webp';
+import { SERVICE_FAQS } from '../data/faqs';
+import { SITE } from '../data/site';
+import { service } from '../lib/schema';
+
+const specialties = [
+  { title: 'Traumatic Brain Injury', text: 'The Blanco Law Firm has continually demonstrated their knowledge of the physical, cognitive, emotional, and financial tolls a brain injury can inflict.' },
+  { title: 'Spinal Cord Injury', text: 'We specialize in neurological injury by applying a trademark combination of advanced neuroscience knowledge and persuasive trial skills.' },
+  { title: 'Catastrophic Injury', text: 'Only a law firm with 40+ years of experience knows the full impact that injuries have on a victim and the lives of their loved ones.' },
+  { title: 'Camp Lejeune Justice Act Cases', text: 'The real value of the ruined lives of our marines and their families from the Camp Lejeune contaminated toxic water will likely be determined by jury trials, not by out of court settlements. At TBLF we offer our help to those who, having been lied to and ignored, want real justice, not a quick, out-of-court undervalued settlement.', link: SITE.lejeuneUrl },
+];
+---
+<BaseLayout
+  title="Services - The Blanco Law Firm"
+  description="Glendale, California trial lawyers for traumatic brain injury, spinal cord injury, wrongful death and Camp Lejeune Justice Act cases. Free consultation."
+  crumb="Services"
+  faqs={SERVICE_FAQS}
+  schema={specialties.map((s) => service(s.title, s.text))}
+>
+  <PageHeader title="What We Do Best" subtitle="Fighting For You" />
+
+  <section>
+    <div class="container">
+      <div class="split intro">
+        <div class="split__middle">
+          <p class="eyebrow">Dedicated To Your Case</p>
+          <h2 class="title">Brain, Spinal Cord & Wrongful Death Injury Lawyer</h2>
+        </div>
+        <div class="split__middle">
+          <p class="small-text text-columns intro__text">Only fearless legal representation is able to level the playing field after an accident or crash that causes serious damage to your life. Only compassionate counsel can hold negligent insurers accountable and help you get the life and future you want. Alejandro Blanco has been fighting for justice and peace of heart since 1988. He is a personal injury lawyer and creative legal strategist. He wants to get to know you so he can advocate for you.</p>
+          <a class="btn btn--square btn--square-navy" href="/contact/">Get Started Today<Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--grey">
+    <div class="container">
+      <div class="lejeune">
+        <h2 class="title title--light lejeune__title">Camp Lejeune Justice Act Cases</h2>
+        <a class="btn btn--square" href={SITE.lejeuneUrl} target="_blank" rel="noopener">Learn More<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="title specialties__title">Our Specialties</h2>
+      <div class="specialties">
+        {specialties.map((s) => (
+          <div class="specialty">
+            <h3>{s.title}</h3>
+            <p>{s.text}{s.link && <>{' '}<a href={s.link} target="_blank" rel="noopener">Learn More</a></>}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand image={choosePhoto}>
+    <div class="container container--center">
+      <p class="eyebrow eyebrow--light">We Have No Limits</p>
+      <h2 class="choose__title">Why Choose Us</h2>
+      <p class="choose__text">The Blanco Law Firm, PC will deploy the tried and true strategy to maximize the home field advantage for negotiating your claim. If the other side refuses to be responsible, we will deploy trial strategies to hold them accountable in court.</p>
+      <a class="btn btn--square" href="/contact/">Let's Get Started<Icon name="arrow" /></a>
+    </div>
+  </PhotoBand>
+
+  <section>
+    <div class="container">
+      <div class="split prepared">
+        <Image src={practicePhoto} alt="Attorneys reviewing a case together" />
+        <div>
+          <h2 class="title prepared__title">Our Team Is Well Prepared to Take on Large Corporations and Their Insurance Companies.</h2>
+          <p class="small-text text-columns">There are many issues to be aware of when someone is involved in vehicle accidents, bus crashes, truck collisions or motorcycle accidents. These concerns include brain and spinal injuries that will require ongoing medical treatment. Our spinal cord injury lawyers have more than 50 years of experience in seeking justice for victims and families who have been injured by traumatic brain or spinal cord injuries. We can help you, or your loved one, get the compensation you deserve to pay for the medical bills and receive the care you require. We’ll stand up for you when insurance Goliaths turn on you or deny coverage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--grey">
+    <div class="container">
+      <div class="help">
+        <h2 class="title title--light help__title">We Will Help You Every Step Of The Way</h2>
+        <a class="btn btn--square" href="/contact/">Get A Free Consultation<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={SERVICE_FAQS} />
+  <QuickContact flushTop />
+</BaseLayout>
+
+<style>
+  .intro { --a: 41.12%; --b: 58.88%; }
+  .intro__text { margin-bottom: 15px; }
+  .lejeune { padding: 40px; background: var(--color-navy); }
+  .lejeune__title { width: fit-content; margin-bottom: 40px; }
+  .specialties__title { margin-bottom: 40px; }
+  .specialties { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .specialty { padding: 60px; border-top: 4px solid var(--color-navy); background: var(--color-white); box-shadow: var(--shadow-sm); text-align: center; transition: border-color 200ms ease-in-out; }
+  .specialty p:not(:has(a)) { margin-bottom: 22px; }
+  .specialty:hover { border-color: var(--color-gold); }
+  .specialty h3 { margin-bottom: 30px; font-size: var(--card-title); }
+  .choose__title { margin-bottom: 60px; color: var(--color-white); }
+  .choose__text { max-width: 708px; margin-bottom: 62px; }
+  .prepared { --a: 35%; --b: 65%; }
+  .prepared__title { margin-bottom: 40px; }
+  .help { display: flex; flex-direction: column; align-items: center; padding: 200px 100px; background: var(--color-navy); text-align: center; }
+  .help__title { margin-bottom: 40px; }
+
+  @media (max-width: 1023px) {
+    .intro, .specialties, .prepared { grid-template-columns: 1fr; }
+    .prepared img { margin-inline: auto; }
+    .help { padding-block: 60px; }
+    .help__title { font-size: 3rem; }
+  }
+  @media (max-width: 767px) {
+    .choose__title, .help__title { font-size: 2.4rem; }
+    .help { padding-inline: 20px; }
+  }
+  @media (max-width: 479px) {
+    .help { padding: 30px 20px; }
+    .help__title { font-size: 2rem; }
+  }
+</style>

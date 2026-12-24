@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import TeamCard from '../components/cards/TeamCard.astro';
+import { TEAM } from '../data/team';
+---
+<BaseLayout
+  title="Team - The Blanco Law Firm"
+  description="Meet the attorneys and paralegals of The Blanco Law Firm in Glendale, California, and the trial lawyers we team with across the country."
+  crumb="Team"
+>
+  <PageHeader title="The Team" subtitle="Well Established And Here For You" />
+  <section id="team">
+    <div class="container team">
+      <p class="eyebrow">Our Dedicated Experienced Attorneys</p>
+      <h2 class="title team__title">Meet The Team</h2>
+      <div class="team__grid">
+        {TEAM.map((m, i) => <TeamCard member={m} link eager={i < 3} />)}
+      </div>
+    </div>
+  </section>
+  <QuickContact flushTop />
+</BaseLayout>
+
+<style>
+  .team { padding-block: 90px; }
+  .team__title { margin-bottom: 80px; }
+  .team__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  @media (max-width: 1023px) {
+    .team__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .team__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+interface Props { title: string; subtitle?: string; subtitleLine2?: string }
+const { title, subtitle, subtitleLine2 } = Astro.props;
+---
+<section class="page-header">
+  <div class="container container--center page-header__inner">
+    {subtitle && <p class="page-header__sub">{subtitle}{subtitleLine2 && <><br />{subtitleLine2}</>}</p>}
+    <h1>{title}</h1>
+  </div>
+</section>
+
+<style>
+  .page-header { background: var(--color-navy); }
+  .page-header__inner { padding-block: 80px; }
+  .page-header__sub { margin-bottom: 20px; color: var(--color-white); font-size: 1.124rem; font-weight: 300; }
+  h1 { color: var(--color-white); }
+  @media (max-width: 767px) {
+    .page-header__inner { padding-block: 30px; }
+    .page-header__sub { margin-bottom: 10px; font-size: 1rem; }
+    h1 { font-size: 2.4rem; }
+  }
+</style>

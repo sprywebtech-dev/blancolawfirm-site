@@ -1,0 +1,33 @@
+---
+/** Panel that slides in from the right, opened by "Contact Us Now" in the header (768px and wider). */
+import ContactList from '../ui/ContactList.astro';
+import Form from '../ui/Form.astro';
+import Icon from '../ui/Icon.astro';
+import { slideOutForm } from '../../data/forms';
+import { SITE } from '../../data/site';
+---
+<dialog class="slideout" data-slideout aria-labelledby="slideout-title">
+  <div class="slideout__body">
+    <button type="button" class="slideout__close" data-close-slideout aria-label="Close"><Icon name="close" size={20} /></button>
+    <div class="slideout__intro">
+      <p class="slideout__title" id="slideout-title">{SITE.legalName}</p>
+      <p>Our goal is to help people in the best way possible. this is a basic principle in every case and cause for success. contact us today for a free consultation.</p>
+    </div>
+    <p class="slideout__title">Send Us A Message</p>
+    <Form id="slideout-form" {...slideOutForm} submitLabel="Send" submitBlock compact class="slideout__form" />
+    <ContactList goldIcons class="slideout__list" />
+  </div>
+</dialog>
+
+<style>
+  .slideout { width: 425px; max-width: 100%; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--color-navy); color: var(--color-white); }
+  .slideout[open] { animation: slide-in 300ms ease-out; }
+  .slideout::backdrop { background: rgb(0 0 0 / 0.75); }
+  .slideout__body { position: relative; min-height: 100%; padding: 40px 20px; }
+  .slideout__close { position: absolute; top: 6px; right: 6px; display: grid; padding: 6px; border: 0; background: rgb(0 0 0 / 0.74); color: var(--color-white); cursor: pointer; }
+  .slideout__intro { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid rgb(222 222 222 / 0.5); }
+  .slideout__title { margin-bottom: 20px; color: var(--color-gold); font-size: 1.6rem; font-weight: 500; }
+  .slideout :global(.slideout__form) { margin-bottom: 40px; }
+  .slideout :global(.slideout__list) { gap: 15px; font-size: 14px; font-weight: 500; }
+  @keyframes slide-in { from { transform: translateX(100%); } }
+</style>

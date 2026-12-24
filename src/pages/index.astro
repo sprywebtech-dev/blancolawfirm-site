@@ -1,0 +1,276 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import StepCard from '../components/cards/StepCard.astro';
+import TeamCard from '../components/cards/TeamCard.astro';
+import Icon from '../components/ui/Icon.astro';
+import heroPhoto from '../assets/images/backgrounds/hero.webp';
+import stepsPhoto from '../assets/images/backgrounds/steps.webp';
+import representationPhoto from '../assets/images/backgrounds/representation.webp';
+import turnbull from '../assets/images/partners/turnbull-holcomb-lemoine.webp';
+import holland from '../assets/images/partners/holland-law.webp';
+import ilya from '../assets/images/partners/ilya-law.webp';
+import brandt from '../assets/images/partners/brandt-sherman.webp';
+import bennett from '../assets/images/partners/bennett-injury-law.webp';
+import { SITE } from '../data/site';
+import { TEAM } from '../data/team';
+
+const stats = [
+  { prefix: '', value: 2000, suffix: '+', label: 'Cases Won' },
+  { prefix: '$', value: 500, suffix: 'M', label: 'Dollars Won' },
+  { prefix: '', value: 98, suffix: '%', label: 'Case Wins' },
+];
+const partners = [
+  { image: turnbull, alt: 'Turnbull, Holcomb & LeMoine, PC', dark: true, inset: true },
+  { image: holland, alt: 'Holland Law' },
+  { image: ilya, alt: 'Ilya Law' },
+  { image: brandt, alt: 'Brandt Sherman Law', dark: true },
+  { image: bennett, alt: 'Bennett Injury Law' },
+];
+const specialties = [
+  { title: 'Traumatic Brain Injury', text: 'The Blanco Law Firm has continually demonstrated their knowledge of the physical, cognitive, emotional, and financial tolls a brain injury can inflict.' },
+  { title: 'Spinal Cord Injury', text: 'We specialize in neurological injury by applying a trademark combination of advanced neuroscience knowledge and persuasive trial skills.' },
+  { title: 'Catastrophic Injury', text: 'Only a law firm with 40+ years of experience knows the full impact that injuries have on a victim and the lives of their loved ones.' },
+  { title: 'Lejeune Veteran Cases', text: 'Our veteran’s lives who are Semper Fi deserves nothing but our absolute best. Quality takes excellence, dedication, perseverance and grit. We stand ready to serve you.', link: SITE.lejeuneUrl },
+];
+const steps = [
+  { number: '01', title: 'Learning about all your legal issues', text: 'We listen and we care about our clients. Our focus is on your well being and getting you the compensation you deserve.' },
+  { number: '02', title: 'Pair you up with the Perfect Attorney', text: 'Our law teams and strategies are designed to do one thing. Win and maximize your compensation claims.' },
+  { number: '03', title: 'Fight For You in Court', text: 'No one will fight harder for you in court. We have won billions of dollars for our clients, and we have experience fighting against the biggest companies.' },
+];
+---
+<BaseLayout title="The Blanco Law Firm" description="Traumatic Brain Injury Lawyer - Personal Injury Law">
+  <PhotoBand image={heroPhoto}>
+    <div class="container hero">
+      <div class="hero__columns" data-reveal="down" style="--reveal-duration: 900ms; --reveal-delay: 200ms; --reveal-distance: 300px">
+        <div class="hero__text">
+          <h1 class="hero__small">The Blanco Law Firm PC</h1>
+          <h2 class="hero__large">Your Catastrophic Personal Injury Lawyer</h2>
+          <h3 class="hero__small">35+ Years Of Experience In Law Solutions</h3>
+        </div>
+        <div class="hero__card">
+          <p class="hero__question">Did you Serve or Live on Camp Lejeune from 1953 to 1987 for More than 30 days?</p>
+          <p class="hero__rights">Your rights may now be secured under the Camp Lejeune Justice Act.</p>
+          <a class="btn btn--block" href="/contact/">File Your Claim</a>
+          <a class="btn btn--block" href={SITE.lejeuneUrl} target="_blank" rel="noopener">More About The Case</a>
+        </div>
+      </div>
+    </div>
+  </PhotoBand>
+
+  <nav class="rail" aria-label="On this page" data-reveal="fade" style="--reveal-delay: 500ms">
+    <a class="rail__first" href="#explore" aria-label="What we do"><Icon name="info" size={25} /></a>
+    <a href="#team" aria-label="Meet the team"><Icon name="attorney" size={25} /></a>
+    <a href="#contact" aria-label="Quick contact"><Icon name="comments" size={25} /></a>
+  </nav>
+
+  <section class="pull-up">
+    <div class="container pull-up__inner">
+      <div class="stats" data-reveal="fade" style="--reveal-delay: 300ms">
+        {stats.map((s) => (
+          <div class="stat">
+            <p class="stat__number">{s.prefix}<span class="stat__digits" data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</p>
+            <p class="stat__label">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container why">
+      <div class="split why__split">
+        <div class="split__middle">
+          <p class="eyebrow">Dedicated To Your Case</p>
+          <h2 class="title">Why We Are The Best</h2>
+        </div>
+        <div class="split__middle">
+          <p class="small-text text-columns">Everybody claims to be the best there ever was. That is a given in advertising. The reason we affirm the best at what we do is we are trial lawyers with a track record of taking the cases in which we are involved for resolution in front of a jury of peers. No compromising, no excuses for resolving a case on the eve of trial. Just good old fashioned trial by jury of the families we represent. Of course, if the other side decides to be reasonable, our clients always have the option for resolving their case for a fair settlement. While here, at The Blanco Law Firm PC, we have obtained record setting results in different states and trend-setting rulings in leading cases, the bottom line is to determine how the fault of others has affected your family, what we can do about it, and how we will use the tools of the law to hold accountable those who refuse to be responsible. Looking forward to hearing from you and discussing how we can help. Alejandro Blanco, trial lawyer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--navy" id="explore">
+    <div class="container">
+      <div class="split explore">
+        <div>
+          <p class="eyebrow eyebrow--light explore__eyebrow">Strategic Legal Approach</p>
+          <h2 class="title title--light explore__title">Explore What We Are Doing Better</h2>
+          <p class="small-text explore__text">The Blanco Law Firm PC, developed and employs power strategies that target every aspect of a case that trial lawyers all across the country are now using.</p>
+          <a class="btn btn--square" href="/contact/">Get A Free Consultation<Icon name="arrow" /></a>
+        </div>
+        <div class="split__middle">
+          <video class="explore__video" src="/videos/blanco-law-firm-intro.mp4" poster="/videos/blanco-law-firm-intro-poster.webp" width="600" height="337" autoplay muted playsinline controls controlslist="nodownload" aria-label="Introduction to The Blanco Law Firm"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="title partners__title">We Team With The Best</h2>
+      <p class="partners__text">We team with the best law firms around the country. By combining our experience and knowledge, we are able to fight for our clients. Our ability to unify efforts has ensured winning verdicts for our clients against some of the largest corporations and insurance companies in the world.</p>
+      <ul class="partners">
+        {partners.map((p) => (
+          <li class:list={['partner', { 'partner--dark': p.dark, 'partner--inset': p.inset }]}>
+            <Image src={p.image} alt={p.alt} widths={[Math.min(300, p.image.width), p.image.width]} sizes="206px" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band--navy">
+    <div class="container specialties">
+      <h2 class="title title--light specialties__title">Specializing In...</h2>
+      <div class="specialties__grid">
+        {specialties.map((s) => (
+          <div class="specialty">
+            <h3 class="specialty__title">{s.title}</h3>
+            <p>{s.text}{s.link && <>{' '}<a href={s.link} target="_blank" rel="noopener">Learn More</a></>}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="container team">
+      <p class="eyebrow">Our Dedicated Experienced Attorneys</p>
+      <h2 class="title team__title">Meet The Team</h2>
+      <div class="team__grid">
+        {TEAM.filter((m) => m.onHome).map((m) => <TeamCard member={m} location={m.homeLocation ?? m.location} />)}
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand image={stepsPhoto}>
+    <div class="container container--center">
+      <p class="eyebrow eyebrow--light">Three Steps To Success</p>
+      <h2 class="band-title">We Will Help You Every Step Of The Way</h2>
+      <p>Our team of attorneys and legal staff are dedicated to winning your case.</p>
+    </div>
+  </PhotoBand>
+
+  <section class="pull-up">
+    <div class="container pull-up__inner steps">
+      {steps.map((s, i) => <StepCard {...s} delay={(i + 1) * 100} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="values">
+        <h2 class="values__title">Compassion and Understanding are The Cornerstone of Our Values</h2>
+        <p class="values__text">We treat our clients like family. We fight for our clients like family.</p>
+        <a class="btn btn--square" href="/contact/">Get A Free Consultation<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand image={representationPhoto}>
+    <div class="container container--center">
+      <h2 class="band-title band-title--ruled">You Deserve The Best Representation</h2>
+      <p class="representation__text">Put 40+ years of personal injury experience on your side</p>
+      <a class="btn btn--square" href="/contact/">Free Consultation<Icon name="arrow" /></a>
+    </div>
+  </PhotoBand>
+
+  <QuickContact />
+</BaseLayout>
+
+<style>
+  .hero { padding-top: 79px; padding-bottom: 140px; }
+  .hero__columns { display: grid; grid-template-columns: calc(57.67% - 50px) calc(42.33% - 50px); gap: 100px; }
+  .hero__small { margin-bottom: 20px; color: var(--color-white); font-size: 1.8rem; }
+  .hero__large { margin-bottom: 20px; color: var(--color-white); font-size: 5rem; line-height: 1; text-transform: uppercase; }
+  .hero__card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; background: rgb(255 255 255 / 0.82); color: var(--color-navy); text-align: center; }
+  .hero__question { margin-bottom: 30px; font-family: var(--font-heading); font-size: 1.5rem; }
+  .hero__rights { margin-bottom: 30px; font-size: 1.2rem; }
+  .hero__card .btn + .btn { margin-top: 20px; }
+
+  .rail { position: fixed; top: 450px; left: 0; z-index: 100; display: grid; gap: 15px; padding: 20px 15px; border-top: 4px solid var(--color-gold); background: var(--color-white); box-shadow: 2px 2px 6px 2px rgb(0 0 0 / 0.145); }
+  .rail a { display: block; color: var(--color-navy); transition: color var(--transition); }
+  .rail a:hover { color: var(--color-gold); }
+  .rail :global(.icon) { display: block; }
+
+  .pull-up { position: relative; margin-top: -100px; }
+  .pull-up__inner { padding-block: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; min-height: 225px; border-bottom: 4px solid var(--color-gold); background: var(--color-white); box-shadow: var(--shadow-lg); }
+  .stat { align-self: center; margin: 20px 0; border-right: 1px solid #e3e3e3; color: var(--color-navy); text-align: center; }
+  .stat__number { margin-bottom: 8px; font: 400 5rem/1 var(--font-heading); }
+  .stat__digits { letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
+  .stat__label { font-size: 1.124rem; font-weight: 300; }
+
+  .why { padding-top: 120px; }
+  .why__split { --a: 33.97%; --b: 66.03%; }
+
+  .explore { --a: 42.76%; --b: 57.24%; color: var(--color-white); }
+  .explore__eyebrow { line-height: 1.5; }
+  .explore__title { margin-bottom: 30px; font-size: 50px; letter-spacing: 1px; text-transform: capitalize; }
+  .explore__text { margin-bottom: 30px; }
+  .explore__video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
+
+  .partners__title { margin-bottom: 30px; }
+  .partners__text { margin-bottom: 62px; }
+  .partners { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+  .partner { display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--color-gold); }
+  .partner img { width: 100%; }
+  .partner--dark { background: #000; }
+  .partner--inset { padding-inline: 2px; }
+
+  .specialties { max-width: none; }
+  .specialties__title { max-width: 1200px; margin: 0 auto 60px; }
+  .specialties__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .specialty { padding: 40px 12px; background: var(--color-white); text-align: center; }
+  .specialty__title { margin-bottom: 30px; font-size: var(--card-title); }
+  .specialty p:not(:has(a)) { margin-bottom: 22px; }
+  .specialty a { font-weight: 700; }
+
+  .team { padding-block: 90px; }
+  .team__title { margin-bottom: 80px; }
+  .team__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  .band-title { max-width: 669px; margin-bottom: 60px; color: var(--color-white); }
+  .band-title--ruled { width: 100%; margin-bottom: 50px; padding: 8px 0; border: solid var(--color-white); border-width: 2px 0; }
+  .representation__text { margin-bottom: 50px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 32px; }
+
+  .values { padding: 100px; background: var(--color-navy); color: var(--color-white); text-align: center; }
+  .values__title { margin-bottom: 50px; color: var(--color-white); }
+  .values__text { margin-bottom: 50px; }
+
+  @media (max-width: 1119px) {
+    .stats, .why__split, .steps { grid-template-columns: 1fr; }
+    .why { padding-top: var(--section-y); }
+    .specialties__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 1023px) {
+    .hero__columns { grid-template-columns: 1fr; gap: 20px; }
+    .hero__large { font-size: 4.4rem; }
+    .hero__card { padding: 40px; }
+    .explore { grid-template-columns: 1fr; }
+    .explore > :first-child { text-align: center; }
+    .explore__title { width: fit-content; margin-inline: auto; font-size: 38px; }
+    .team__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .hero__large { font-size: 3rem; }
+    .partners__title { font-size: 3rem; }
+    .partners { grid-template-columns: repeat(3, 1fr); }
+    .specialties__grid, .team__grid { grid-template-columns: 1fr; }
+    .band-title, .values__title { font-size: 2.4rem; }
+    /* The original keeps 100px side padding here, which leaves about one word per line. */
+    .values { padding: 60px 20px; }
+  }
+  @media (max-width: 479px) {
+    /* The original lets the stats card cover the hero's second button here. */
+    .hero { padding-top: 40px; padding-bottom: 50px; }
+    .hero__card { padding: 20px; }
+    .pull-up:has(.stats) { margin-top: 0; padding-top: 0; }
+  }
+</style>

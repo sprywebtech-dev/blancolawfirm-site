@@ -1,0 +1,25 @@
+---
+import Form from '../ui/Form.astro';
+import { quickContactForm } from '../../data/forms';
+interface Props { flushTop?: boolean }
+const { flushTop = false } = Astro.props;
+---
+<section id="contact">
+  <div class:list={['container container--center', { 'quick--flush': flushTop }]}>
+    <p class="quick__eyebrow">We Will Assist You 24/7</p>
+    <h2 class="quick__title">Quick Contact</h2>
+    <div class="quick__box">
+      <Form id="quick-contact-form" {...quickContactForm} submitLabel="Send" submitIcon="send" submitClass="btn--wide" compact class="form--inline" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .quick--flush { padding-top: 0; }
+  .quick__eyebrow { font-size: 1.124rem; }
+  .quick__title { margin-bottom: 50px; }
+  .quick__box { width: 100%; padding: 40px; border: 1px solid rgb(22 37 66 / 0.29); background: #ebebeb; box-shadow: var(--shadow-lg); }
+  @media (max-width: 767px) {
+    .quick__title { font-size: 2.4rem; }
+  }
+</style>

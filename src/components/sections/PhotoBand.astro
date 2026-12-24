@@ -1,0 +1,24 @@
+---
+/** Full-width band with a photo behind a navy overlay. The photo stays still while the page scrolls. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+interface Props { image: ImageMetadata; tag?: 'section' | 'footer'; scroll?: boolean; id?: string }
+const { image, tag: Tag = 'section', scroll = false, id } = Astro.props;
+const background = await getImage({ src: image, format: 'webp', quality: 80 });
+---
+<Tag id={id} class:list={['photo-band', { 'photo-band--scroll': scroll }]} style={`--photo: url("${background.src}")`}>
+  <slot />
+</Tag>
+
+<style>
+  .photo-band {
+    background: linear-gradient(var(--color-overlay), var(--color-overlay)), var(--photo) center / cover no-repeat, var(--color-navy);
+    background-attachment: fixed;
+    color: var(--color-white);
+  }
+  .photo-band--scroll { background-attachment: scroll; }
+  /* iOS Safari does not support fixed backgrounds and shows them badly scaled. */
+  @supports (-webkit-touch-callout: none) {
+    .photo-band { background-attachment: scroll; }
+  }
+</style>

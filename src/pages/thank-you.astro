@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Thank You - The Blanco Law Firm" description="Your message has been received." noindex>
+  <PageHeader title="Thank You" subtitle="Your message has been received!" />
+  <section>
+    <div class="container container--center thanks">
+      <p>We will be in touch soon. If you need to speak with us now, call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+      <a class="btn btn--square btn--square-navy" href="/">Back To Home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks { gap: 30px; }
+</style>

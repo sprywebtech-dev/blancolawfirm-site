@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ProfileSection from '../components/sections/ProfileSection.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import photo from '../assets/images/team/monica-muehsam.webp';
+import { person } from '../lib/schema';
+---
+<BaseLayout
+  title="Monica Muehsam - The Blanco Law Firm"
+  description="Monica Muehsam is a paralegal at The Blanco Law Firm with over 12 years of experience, including corporate and toxic tort litigation."
+  crumb="Monica Muehsam"
+  schema={[person('Monica Muehsam', 'Paralegal', '/monica-muehsam/')]}
+>
+  <PageHeader title="Monica Muehsam" subtitle="Paralegal" />
+  <ProfileSection name="Monica Muehsam" image={photo}>
+    <p>Monica has over 12 years of experience as a paralegal and her tireless contributions have provided unparalleled support to our firm and its clients. She has experience assisting in cases involving corporate and toxic tort litigation. She has prepared motions, subpoenas and compendiums for briefs and managed document productions.</p>
+  </ProfileSection>
+  <QuickContact flushTop />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ProfileSection from '../components/sections/ProfileSection.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import photo from '../assets/images/team/rossana-zubrzycki-blanco.webp';
+import { person } from '../lib/schema';
+---
+<BaseLayout
+  title="Rossana Zubrzycki Blanco - The Blanco Law Firm"
+  description="Rossana Zubrzycki Blanco is a founding partner and the managing partner of The Blanco Law Firm PC. Her practice focuses on catastrophic injury."
+  crumb="Rossana Zubrzycki Blanco"
+  schema={[person('Rossana Zubrzycki Blanco', 'Attorney at Law, Partner', '/rossana-zubrzycki-blanco/')]}
+>
+  <PageHeader title="Rossana Zubrzycki Blanco" subtitle="Attorney At Law" subtitleLine2="Partner" />
+  <ProfileSection name="Rossana Zubrzycki Blanco" image={photo}>
+    <p>Rossana Zubrzycki Blanco is a founding partner of The Blanco Law Firm PC and the firm’s managing partner. She concentrates her practice in catastrophic injury.</p>
+    <p>Ms. Zubrzycki Blanco was one of the original founders of the law firm and currently oversees its business development and management.</p>
+    <p>Ms. Zubrzycki Blanco received a Bachelor of Arts from Saint Mary’s College in 1983. In 1986, she was awarded a J.D. from the Northeastern National University Law School (UNNE). Joining the State Bar of California in 1991, Ms. Zubrzycki Blanco is also admitted to practice in the United States District Court. In 1993, she was awarded a Masters of Laws in Transnational Business Practice from McGeorge School of Law. From 1991 to present, Ms. Zubrzycki Blanco regularly handles and litigates catastrophic injury cases. With nearly 32 years of experience in law practice, Ms. Zubrzycki Blanco brings her abilities and skills to take on the most powerful individuals, corporations, and government agencies to fight for justice.</p>
+  </ProfileSection>
+  <QuickContact flushTop />
+</BaseLayout>

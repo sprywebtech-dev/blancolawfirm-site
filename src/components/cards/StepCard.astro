@@ -1,0 +1,19 @@
+---
+interface Props { number: string; title: string; text: string; delay: number; roomy?: boolean }
+const { number, title, text, delay, roomy = false } = Astro.props;
+---
+<div class:list={['step', { 'step--roomy': roomy }]} data-reveal="up" style={`--reveal-delay: ${delay}ms`}>
+  <p class="step__number">{number}</p>
+  <h3 class="step__title">{title}</h3>
+  <p>{text}</p>
+</div>
+
+<style>
+  .step { padding: 40px; border-left: 4px solid var(--color-gold); background: var(--color-white); box-shadow: var(--shadow-lg); }
+  .step--roomy { padding: 60px 50px; }
+  .step__number { margin-bottom: 15px; font-size: 1.6rem; font-weight: 500; }
+  .step__title { max-width: 200px; margin-bottom: 15px; font-size: var(--card-title); }
+  @media (max-width: 1023px) {
+    .step--roomy { padding: 20px; }
+  }
+</style>

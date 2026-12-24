@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ProfileSection from '../components/sections/ProfileSection.astro';
+import QuickContact from '../components/sections/QuickContact.astro';
+import photo from '../assets/images/team/melina-lara.webp';
+import { person } from '../lib/schema';
+---
+<BaseLayout
+  title="Melina Lara - The Blanco Law Firm"
+  description="Melina Lara is a paralegal at The Blanco Law Firm with 20 years of experience assisting in a wide range of complex cases."
+  crumb="Melina Lara"
+  schema={[person('Melina Lara', 'Paralegal', '/melina-lara/')]}
+>
+  <PageHeader title="Melina Lara" subtitle="Paralegal" />
+  <ProfileSection name="Melina Lara" image={photo}>
+    <p>Melina is a driven and dedicated paralegal with 20 years of experience. She has assisted in a wide range of complex cases and is instrumental in the success at The Blanco Law Firm.</p>
+  </ProfileSection>
+  <QuickContact flushTop />
+</BaseLayout>

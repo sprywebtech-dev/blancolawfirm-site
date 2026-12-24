@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+<BaseLayout title="404 - Page not found - The Blanco Law Firm" description="This page could not be found." noindex>
+  <section>
+    <div class="container not-found">
+      <h1>404</h1>
+      <p>not found</p>
+      <Icon name="sad" size={16} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found { padding-block: 200px; }
+  h1 { margin-bottom: 11px; font-size: 8rem; line-height: 1; }
+  p { margin-bottom: 15px; }
+</style>

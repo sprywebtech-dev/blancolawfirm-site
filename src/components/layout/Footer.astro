@@ -1,0 +1,56 @@
+---
+import PhotoBand from '../sections/PhotoBand.astro';
+import ContactList from '../ui/ContactList.astro';
+import Form from '../ui/Form.astro';
+import background from '../../assets/images/backgrounds/footer.webp';
+import { footerForm } from '../../data/forms';
+import { NAV, SITE } from '../../data/site';
+---
+<PhotoBand image={background} tag="footer" scroll>
+  <div class="container footer">
+    <div class="footer__columns">
+      <div>
+        <h3 class="footer__title">Contact Us</h3>
+        <ContactList />
+      </div>
+      <nav aria-label="Footer">
+        <h3 class="footer__title footer__title--links">Site Links</h3>
+        <ul class="footer__links">
+          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h3 class="footer__title">Send Us A Message</h3>
+        <Form id="footer-form" {...footerForm} submitLabel="Send" submitBlock compact class="footer__form" />
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>Copyright <span data-current-year>{new Date().getFullYear()}</span> | {SITE.domain} | <a href="/privacy-policy/">Privacy Policy</a></p>
+      <p>website by <a href="https://sprywebtech.com" target="_blank" rel="noopener">sprywebtech.com</a></p>
+    </div>
+  </div>
+</PhotoBand>
+<script is:inline>
+  // The year is set at build time; this keeps it current between rebuilds.
+  document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+</script>
+
+<style>
+  .footer { padding-bottom: 20px; }
+  .footer__columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 20px; padding-bottom: 60px; border-bottom: 1px solid rgb(255 255 255 / 0.45); }
+  .footer__title { margin-bottom: 30px; color: var(--color-gold); }
+  .footer__title--links { margin-bottom: 25px; }
+  .footer__links { display: grid; gap: 20px; }
+  .footer__links a { display: block; padding: 5px 0; color: var(--color-white); font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; transition: color var(--transition); }
+  .footer__links a:hover { color: var(--color-gold); }
+  .footer__legal { display: flex; justify-content: space-between; color: rgb(255 255 255 / 0.75); font-size: 0.9rem; }
+  .footer__legal a { color: var(--color-white); text-decoration: none; }
+  .footer__legal a:hover { text-decoration: underline; }
+  @media (max-width: 1023px) {
+    .footer__columns { grid-template-columns: 1fr; }
+    .footer :global(.footer__form) { max-width: 500px; }
+  }
+  @media (max-width: 767px) {
+    .footer__legal { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  }
+</style>
