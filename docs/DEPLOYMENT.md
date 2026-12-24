@@ -6,7 +6,7 @@ Pushing to `main` deploys to production once Workers Builds is connected.
 | --- | --- |
 | Repo | `sprywebtech-dev/blancolawfirm-site` |
 | Worker | `blancolawfirm` (review: https://blancolawfirm.sprywebtech.workers.dev/) |
-| D1 | `blancolawfirm-leads` (not created yet: put its ID in `wrangler.jsonc` before the first deploy) |
+| D1 | `blancolawfirm-leads` (created 2026-12-24) |
 | Secrets | `BREVO_API_KEY`, `FORM_RECIPIENTS`, and `TURNSTILE_SECRET` at go-live |
 
 ## Go-live notes
