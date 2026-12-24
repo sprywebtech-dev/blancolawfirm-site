@@ -12,7 +12,7 @@ Pushing to `main` deploys to production once Workers Builds is connected.
 ## Go-live notes
 
 - **DNS has been on Cloudflare since 2026-12-24** (registrar: GoDaddy). Email runs on Microsoft 365; MX, SPF, DMARC and Brevo
-  records were checked and match. `autodiscover`, `sip`, `lyncdiscover` and `msoid` were imported as proxied and must be DNS only.
+  records were checked and match. `autodiscover`, `sip`, `lyncdiscover` and `msoid` must stay DNS only (grey cloud).
 - `lejeunejustice` is an A record to the old WordPress server (131.186.0.120), DNS only, so launching the main site does not
   affect it. Keep that hosting running until the subsite is also moved to Astro.
 - SPF currently ends in `-all` and allows only Outlook. Authenticate the domain in Brevo before testing emails.
