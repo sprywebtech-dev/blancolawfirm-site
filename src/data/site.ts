@@ -24,4 +24,4 @@ export const NAV = [
 ] as const;
 
 /** Cloudflare Turnstile site key. Empty = off; set it at go-live (docs/DEPLOYMENT.md). */
-export const TURNSTILE_SITEKEY = '';
+export const TURNSTILE_SITEKEY = '0x4AAAAAAG_76lyXPcE9KknJ';
